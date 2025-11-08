@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کوردساب - ژێرنووسی کوردی</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            color: #fff;
+            min-height: 100vh;
+        }
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #ffd700;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--accent-color), #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 30px; list-style: none; flex-wrap: wrap; }
+        .nav-links a { color: #fff; text-decoration: none; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-color); }
+        .admin-btn, .settings-btn {
+            background: var(--accent-color);
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .admin-btn:hover, .settings-btn:hover { transform: scale(1.05); }
+        .hero { text-align: center; padding: 60px 20px; }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); }
+        .hero p { font-size: 20px; margin-bottom: 30px; opacity: 0.9; }
+        .search-box { max-width: 600px; margin: 0 auto; position: relative; }
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        .search-box button {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-gradient);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            background: var(--accent-color);
+            color: #333;
+            border-color: var(--accent-color);
+        }
+        .tab-btn:hover { transform: translateY(-2px); }
+        .categories { padding: 40px 20px; }
+        .categories h2 { text-align: center; margin-bottom: 30px; font-size: 32px; }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        .category-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .category-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.2); }
+        .category-icon { font-size: 40px; margin-bottom: 10px; }
+        .movies-section { padding: 40px 20px; }
+        .movies-section h2 { text-align: center; margin-bottom: 30px; font-size: 32px; }
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .movie-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+        .movie-card:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+        .movie-poster {
+            width: 100%;
+            height: 350px;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .movie-poster img { width: 100%; height: 100%; object-fit: cover; }
+        .play-icon {
+            position: absolute;
+            font-size: 70px;
+            background: rgba(0, 0, 0, 0.6);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .movie-card:hover .play-icon { background: rgba(255, 215, 0, 0.9); transform: scale(1.1); }
+        .movie-info { padding: 20px; }
+        .movie-title { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
+        .movie-meta { font-size: 14px; opacity: 0.8; margin-bottom: 5px; }
+        .badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 5px 5px 0 0;
+        }
+        .badge.dubbed { background: #ff6b6b; color: white; }
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: none;
+            z-index: 10;
+        }
+        .movie-card:hover .delete-btn { display: block; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .modal-content {
+            background: var(--bg-gradient);
+            margin: 30px auto;
+            padding: 40px;
+            max-width: 900px;
+            border-radius: 20px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .close-modal:hover { background: rgba(255, 255, 255, 0.3); transform: rotate(90deg); }
+        .modal h2 { margin-bottom: 30px; text-align: center; font-size: 28px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-color);
+            color: #333;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover { transform: scale(1.02); }
+        .video-player {
+            width: 100%;
+            max-height: 500px;
+            background: #000;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .download-btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 10px 0 0;
+            transition: all 0.3s;
+        }
+        .download-btn:hover { background: #45a049; transform: scale(1.05); }
+        .settings-panel {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .color-picker-group { margin-bottom: 15px; }
+        .color-picker-group label { display: block; margin-bottom: 5px; }
+        .color-picker-group input[type="color"] {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        footer p { opacity: 0.8; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .nav-links { gap: 15px; font-size: 14px; }
+            .modal-content { margin: 20px; padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🎬 کوردساب</div>
+                <ul class="nav-links">
+                    <li><a href="#home">سەرەکی</a></li>
+                    <li><a href="#movies">فیلم</a></li>
+                    <li><a href="#series">زنجیرە</a></li>
+                    <li><a href="#anime">ئەنیمی</a></li>
+                </ul>
+                <div>
+                    <button class="settings-btn" onclick="openSettingsModal()">⚙️ ڕێکخستن</button>
+                    <button class="admin-btn" onclick="openAddModal()">➕ فیلمی نوێ</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 id="siteTitle">بەخێربێن بۆ کوردساب</h1>
+            <p id="siteDescription">دۆزینەوەی باشترین فیلم و زنجیرە بە ژێرنووسی کوردی</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="گەڕان بۆ فیلم یان زنجیرە..." onkeyup="searchMovies()">
+                <button onclick="searchMovies()">گەڕان</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="filterByType('all')">هەموو</button>
+                <button class="tab-btn" onclick="filterByType('subtitle')">ژێرنووسکراو</button>
+                <button class="tab-btn" onclick="filterByType('dubbed')">دۆبلاژکراو</button>
+            </div>
+            <h2>هاوپۆلەکان</h2>
+            <div class="category-grid" id="categoryGrid"></div>
+        </div>
+    </section>
+
+    <section class="movies-section">
+        <div class="container">
+            <h2>نوێترین بەرهەمەکان</h2>
+            <div class="movies-grid" id="moviesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSettingsModal()">×</span>
+            <h2>⚙️ ڕێکخستنی وێبسایت</h2>
+            
+            <div class="settings-panel">
+                <h3 style="margin-bottom: 20px;">زانیاریە سەرەکییەکان</h3>
+                <div class="form-group">
+                    <label>ناوی وێبسایت</label>
+                    <input type="text" id="settingSiteName" placeholder="کوردساب">
+                </div>
+                <div class="form-group">
+                    <label>وەسفی وێبسایت</label>
+                    <input type="text" id="settingSiteDesc" placeholder="دۆزینەوەی باشترین فیلم...">
+                </div>
+            </div>
+
+            <div class="settings-panel">
+                <h3 style="margin-bottom: 20px;">ڕەنگەکان</h3>
+                <div class="settings-grid">
+                    <div class="color-picker-group">
+                        <label>ڕەنگی سەرەکی</label>
+                        <input type="color" id="primaryColor" value="#667eea">
+                    </div>
+                    <div class="color-picker-group">
+                        <label>ڕەنگی لاوەکی</label>
+                        <input type="color" id="secondaryColor" value="#764ba2">
+                    </div>
+                    <div class="color-picker-group">
+                        <label>ڕەنگی هەڵبژاردە</label>
+                        <input type="color" id="accentColor" value="#ffd700">
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-panel">
+                <h3 style="margin-bottom: 20px;">هاوپۆلەکان</h3>
+                <div id="categoriesManager"></div>
+                <button onclick="addCategory()" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-top: 10px;">➕ هاوپۆلی نوێ</button>
+            </div>
+
+            <button class="submit-btn" onclick="saveSettings()">💾 پاشەکەوتکردن</button>
+        </div>
+    </div>
+
+    <!-- Add Movie Modal -->
+    <div id="addMovieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddModal()">×</span>
+            <h2>فیلمی نوێ زیاد بکە</h2>
+            <form onsubmit="addMovie(event)">
+                <div class="form-group">
+                    <label>جۆر *</label>
+                    <select id="movieType" required>
+                        <option value="subtitle">ژێرنووسکراو</option>
+                        <option value="dubbed">دۆبلاژکراو</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ناوی فیلم / زنجیرە *</label>
+                    <input type="text" id="movieTitle" required placeholder="نموونە: Inception">
+                </div>
+                <div class="form-group">
+                    <label>ژانر *</label>
+                    <input type="text" id="movieGenre" required placeholder="نموونە: ئەکشن، دراما">
+                </div>
+                <div class="form-group">
+                    <label>ساڵ *</label>
+                    <input type="text" id="movieYear" required placeholder="نموونە: 2024">
+                </div>
+                <div class="form-group">
+                    <label>لینکی وێنە (URL) *</label>
+                    <input type="url" id="movieImage" required placeholder="https://example.com/poster.jpg">
+                </div>
+                <div class="form-group">
+                    <label>لینکی ڤیدیۆ (URL) *</label>
+                    <input type="url" id="movieVideo" required placeholder="https://example.com/video.mp4">
+                </div>
+                <div class="form-group">
+                    <label>لینکی دابەزاندن</label>
+                    <input type="url" id="movieDownload" placeholder="https://example.com/download">
+                </div>
+                <div class="form-group">
+                    <label>لینکی ژێرنووس (.srt)</label>
+                    <input type="url" id="movieSubtitle" placeholder="https://example.com/subtitle.srt">
+                </div>
+                <div class="form-group">
+                    <label>وردەکاری</label>
+                    <textarea id="movieDescription" placeholder="کورتەیەک دەربارەی فیلمەکە..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">✅ زیادکردن</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Watch Movie Modal -->
+    <div id="watchModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeWatchModal()">×</span>
+            <div id="watchContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 کوردساب - هەموو مافێک پارێزراوە</p>
+            <p>بڵاوکردنەوەی فیلم و زنجیرە بە ژێرنووسی و دۆبلاژی کوردی</p>
+        </div>
+    </footer>
+
+    <script>
+        let movies = [];
+        let categories = [
+            {icon: '🎭', name: 'دراما'},
+            {icon: '😂', name: 'کۆمیدی'},
+            {icon: '💥', name: 'ئەکشن'},
+            {icon: '❤️', name: 'ڕۆمانسی'},
+            {icon: '👻', name: 'تۆقێنەر'},
+            {icon: '🔬', name: 'زانستی خەیاڵی'}
+        ];
+        let settings = {
+            siteName: 'کوردساب',
+            siteDesc: 'دۆزینەوەی باشترین فیلم و زنجیرە بە ژێرنووسی کوردی',
+            primaryColor: '#667eea',
+            secondaryColor: '#764ba2',
+            accentColor: '#ffd700'
+        };
+        let currentFilter = 'all';
+
+        window.onload = function() {
+            loadSettings();
+            displayCategories();
+            displayMovies(movies);
+        };
+
+        function displayCategories() {
+            const grid = document.getElementById('categoryGrid');
+            grid.innerHTML = '';
+            categories.forEach(cat => {
+                grid.innerHTML += `
+                    <div class="category-card" onclick="filterByCategory('${cat.name}')">
+                        <div class="category-icon">${cat.icon}</div>
+                        <div>${cat.name}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function displayMovies(moviesToShow) {
+            const grid = document.getElementById('moviesGrid');
+            grid.innerHTML = '';
+            
+            moviesToShow.forEach((movie, index) => {
+                const movieCard = document.createElement('div');
+                movieCard.className = 'movie-card';
+                movieCard.onclick = function() { openWatchModal(index); };
+                
+                movieCard.innerHTML = `
+                    <button class="delete-btn" onclick="event.stopPropagation(); deleteMovie(${index})">×</button>
+                    <div class="movie-poster">
+                        ${movie.image ? `<img src="${movie.image}" alt="${movie.title}">` : '🎬'}
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">${movie.title}</div>
+                        <div class="movie-meta">ژانر: ${movie.genre}</div>
+                        <div class="movie-meta">ساڵ: ${movie.year}</div>
+                        ${movie.type === 'subtitle' ? '<span class="badge">ژێرنووسی کوردی</span>' : ''}
+                        ${movie.type === 'dubbed' ? '<span class="badge dubbed">دۆبلاژی کوردی</span>' : ''}
+                    </div>
+                `;
+                grid.appendChild(movieCard);
+            });
+        }
+
+        function filterByType(type) {
+            currentFilter = type;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if(type === 'all') {
+                displayMovies(movies);
+            } else {
+                const filtered = movies.filter(m => m.type === type);
+                displayMovies(filtered);
+            }
+        }
+
+        function filterByCategory(category) {
+            const filtered = movies.filter(m => m.genre.includes(category));
+            displayMovies(filtered);
+        }
+
+        function searchMovies() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = movies.filter(m => 
+                m.title.toLowerCase().includes(term) || m.genre.toLowerCase().includes(term)
+            );
+            displayMovies(filtered);
+        }
+
+        function openSettingsModal() {
+            document.getElementById('settingSiteName').value = settings.siteName;
+            document.getElementById('settingSiteDesc').value = settings.siteDesc;
+            document.getElementById('primaryColor').value = settings.primaryColor;
+            document.getElementById('secondaryColor').value = settings.secondaryColor;
+            document.getElementById('accentColor').value = settings.accentColor;
+            
+            const manager = document.getElementById('categoriesManager');
+            manager.innerHTML = '';
+            categories.forEach((cat, i) => {
+                manager.innerHTML += `
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <input type="text" value="${cat.icon}" style="width: 60px;" id="catIcon${i}">
+                        <input type="text" value="${cat.name}" style="flex: 1;" id="catName${i}">
+                        <button onclick="removeCategory(${i})" style="background: #ff4444; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer;">×</button>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('settingsModal').style.display = 'block';
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').style.display = 'none';
+        }
+
+        function saveSettings() {
+            settings.siteName = document.getElementById('settingSiteName').value;
+            settings.siteDesc = document.getElementById('settingSiteDesc').value;
+            settings.primaryColor = document.getElementById('primaryColor').value;
+            settings.secondaryColor = document.getElementById('secondaryColor').value;
+            settings.accentColor = document.getElementById('accentColor').value;
+            
+            categories = [];
+            document.querySelectorAll('#categoriesManager > div').forEach((div, i) => {
+                const icon = document.getElementById(`catIcon${i}`).value;
+                const name = document.getElementById(`catName${i}`).value;
+                if(icon && name) categories.push({icon, name});
+            });
+            
+            applySettings();
+            closeSettingsModal();
+            alert('✅ ڕێکخستنەکان پاشەکەوت کران!');
+        }
+
+        function applySettings() {
+            document.getElementById('siteTitle').textContent = settings.siteName;
+            document.getElementById('siteDescription').textContent = settings.siteDesc;
+            document.querySelector('.logo').textContent = '🎬 ' + settings.siteName;
+            
+            document.documentElement.style.setProperty('--primary-color', settings.primaryColor);
+            document.documentElement.style.setProperty('--secondary-color', settings.secondaryColor);
+            document.documentElement.style.setProperty('--accent-color', settings.accentColor);
+            document.documentElement.style.setProperty('--bg-gradient', 
+                `linear-gradient(135deg, ${settings.primaryColor} 0%, ${settings.secondaryColor} 100%)`);
+            
+            displayCategories();
+        }
+
+        function addCategory() {
+            categories.push({icon: '🎬', name: 'هاوپۆلی نوێ'});
+            openSettingsModal();
+        }
+
+        function removeCategory(index) {
+            categories.splice(index, 1);
+            openSettingsModal();
+        }
+
+        function loadSettings() {
+            applySettings();
+        }
+
+        function openAddModal() {
+            document.getElementById('addMovieModal').style.display = 'block';
+        }
+
+        function closeAddModal() {
+            document.getElementById('addMovieModal').style.display = 'none';
+        }
+
+        function addMovie(event) {
+            event.preventDefault();
+            
+            const newMovie = {
+                type: document.getElementById('movieType').value,
+                title: document.getElementById('movieTitle').value,
+                genre: document.getElementById('movieGenre').value,
+                year: document.getElementById('movieYear').value,
+                image: document.getElementById('movieImage').value,
+                video: document.getElementById('movieVideo').value,
+                download: document.getElementById('movieDownload').value,
+                subtitle: document.getElementById('movieSubtitle').value,
+                description: document.getElementById('movieDescription').value
+            };
+            
+            movies.unshift(newMovie);
+            displayMovies(movies);
+            closeAddModal();
+            alert('✅ فیلمەکە بە سەرکەوتوویی زیاد کرا!');
+            event.target.reset();
+        }
+
+        function deleteMovie(index) {
+            if (confirm('دڵنیایت دەتەوێت ئەم فیلمە بسڕیتەوە؟')) {
+                movies.splice(index, 1);
+                displayMovies(movies);
+            }
+        }
+
+        function openWatchModal(index) {
+            const movie = movies[index];
+            const content = document.getElementById('watchContent');
+            
+            content.innerHTML = `
+                <h2>${movie.title}</h2>
+                <div style="margin-bottom: 15px;">
+                    ${movie.type === 'subtitle' ? '<span class="badge">ژێرنووسی کوردی</span>' : ''}
+                    ${movie.type === 'dubbed' ? '<span class="badge dubbed">دۆبلاژی کوردی</span>' : ''}
+                </div>
+                <video class="video-player" controls ${movie.subtitle ? 'crossorigin="anonymous"' : ''}>
+                    <source src="${movie.video}" type="video/mp4">
+                    ${movie.subtitle ? `<track label="کوردی" kind="subtitles" srclang="ku" src="${movie.subtitle}" default>` : ''}
+                    وێبگەڕەکەت پشتگیری ڤیدیۆ ناکات.
+                </video>
+                <div class="movie-meta">ژانر: ${movie.genre} | ساڵ: ${movie.year}</div>
+                ${movie.description ? `<p style="margin-top:15px">${movie.description}</p>` : ''}
+                ${movie.download ? `<a href="${movie.download}" class="download-btn" target="_blank">⬇️ دابەزاندن</a>` : ''}
+            `;
+            
+            document.getElementById('watchModal').style.display = 'block';
+        }
+
+        function closeWatchModal() {
+            document.getElementById('watchModal').style.display = 'none';
+            const video = document.querySelector('#watchContent video');
+            if(video) video.pause();
+        }
+
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
